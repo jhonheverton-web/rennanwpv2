@@ -35,10 +35,25 @@ body{background:radial-gradient(700px 500px at 50% 0,#0f3a8f 0,transparent 65%),
  function ck(n){var m=document.cookie.match(new RegExp('(^|;)\\s*'+n+'=([^;]+)'));return m?decodeURIComponent(m[2]):''}
  function track(){var id=window.etrkId||Math.random().toString(36).slice(2,10)+Date.now().toString(36),fc=new URLSearchParams(location.search).get('fbclid'),fbc=ck('_fbc')||(fc?'fb.1.'+Date.now()+'.'+fc:'');
   try{navigator.sendBeacon(H,new URLSearchParams({code:id,fbc:fbc,fbp:ck('_fbp'),ua:navigator.userAgent,url:location.href}))}catch(e){}
-  try{fbq('track','Lead',{value:1,currency:'BRL'},{eventID:'lplead_'+id});fbq('track','Purchase',{value:1,currency:'BRL'},{eventID:'lp_'+id})}catch(e){}}
- document.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();track();setTimeout(function(){var f=window.etrkLink;location.href=f?f('cta'):FALL},300)})});
+  try{fbq('track','Purchase',{value:1,currency:'BRL'},{eventID:'lp_'+id})}catch(e){}}
+ var q=document.getElementById('tgq'),ls=0;function lead(){if(ls)return;ls=1;try{fbq('track','Lead',{value:1,currency:'BRL'},{eventID:'lplead_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36)})}catch(e){}}
+ document.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();lead();q.classList.add('on')})});
+ q.querySelector('.x').onclick=function(){q.classList.remove('on')};q.onclick=function(e){if(e.target===q)q.classList.remove('on')};
+ q.querySelector('.s').onclick=function(){track();setTimeout(function(){var f=window.etrkLink;location.href=f?f('cta'):FALL},300)};
+ q.querySelector('.n').onclick=function(){track();setTimeout(function(){var w=window.etrkWaLink;location.href=w?w('cta'):'https://chat.whatsapp.com/J13nGXqoTSO8TysZ6AZ8dU'},300)};
 })();
 </script>
 <script>(function(){var v=document.querySelector('.plat video');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');function p(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}}p();v.addEventListener('loadeddata',p);v.addEventListener('pause',function(){setTimeout(p,100)});v.addEventListener('ended',function(){v.currentTime=0;p()});['touchstart','scroll','click'].forEach(function(e){window.addEventListener(e,p,{passive:true})});document.addEventListener('visibilitychange',function(){if(!document.hidden)p()});if('IntersectionObserver'in window)new IntersectionObserver(function(x){if(x[0].isIntersecting)p()}).observe(v)})();</script>
+<style>
+#tgq{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,10,28,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tgq.on{display:flex}
+#tgq .bx{position:relative;width:100%;max-width:400px;background:#0c1435;border:1px solid #1c2a5e;border-radius:26px;padding:34px 22px 24px;text-align:center;box-shadow:0 0 60px rgba(61,139,255,.45);font-family:Inter,system-ui,sans-serif;color:#fff}
+#tgq h2{font-size:21px;font-weight:900;text-transform:uppercase;line-height:1.25;margin:0 8px}
+#tgq .x{position:absolute;top:12px;right:14px;background:none;border:0;color:#9fb0d6;font-size:26px;line-height:1;cursor:pointer;padding:6px}
+#tgq .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;font-size:17px;font-weight:900;text-transform:uppercase;cursor:pointer;margin-top:12px;font-family:inherit}
+#tgq .s{margin-top:26px;border:0;color:#fff;background:linear-gradient(90deg,#3d8bff,#7b3dff)}
+#tgq .n{border:1px solid #1c2a5e;background:#060a1c;color:#fff}
+</style>
+<div id="tgq" role="dialog" aria-modal="true"><div class="bx"><button class="x" type="button" aria-label="Fechar">&times;</button><h2>Você tem Telegram instalado no seu celular?</h2><button class="b s" type="button">Sim</button><button class="b n" type="button">Não</button></div></div>
 </body>
 </html>
