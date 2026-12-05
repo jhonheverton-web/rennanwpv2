@@ -35,7 +35,7 @@ body{background:radial-gradient(700px 500px at 50% 0,#0f3a8f 0,transparent 65%),
  function ck(n){var m=document.cookie.match(new RegExp('(^|;)\\s*'+n+'=([^;]+)'));return m?decodeURIComponent(m[2]):''}
  function track(){var id=window.etrkId||Math.random().toString(36).slice(2,10)+Date.now().toString(36),fc=new URLSearchParams(location.search).get('fbclid'),fbc=ck('_fbc')||(fc?'fb.1.'+Date.now()+'.'+fc:'');
   try{navigator.sendBeacon(H,new URLSearchParams({code:id,fbc:fbc,fbp:ck('_fbp'),ua:navigator.userAgent,url:location.href}))}catch(e){}
-  try{fbq('track','Purchase',{value:1,currency:'BRL'},{eventID:'lp_'+id})}catch(e){}}
+  try{fbq('track','Lead',{value:1,currency:'BRL'},{eventID:'lplead_'+id});fbq('track','Purchase',{value:1,currency:'BRL'},{eventID:'lp_'+id})}catch(e){}}
  document.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();track();setTimeout(function(){var f=window.etrkLink;location.href=f?f('cta'):FALL},300)})});
 })();
 </script>
